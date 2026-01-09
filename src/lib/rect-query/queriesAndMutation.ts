@@ -42,6 +42,8 @@ export function usegetLikePosts(){
     return useMutation({
         mutationFn:({id,likeArray}:{id:string,likeArray:string[]})=>getLikePosts(id,likeArray),
         onSuccess:(data)=>{
+            console.log(data,'dd');
+            
             
             
             

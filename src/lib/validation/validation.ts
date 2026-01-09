@@ -10,16 +10,16 @@ export const registerValidationSchema = z.object({
       }).regex(/^[a-zA-Z\s]+$/, {
         message: "Password must contain only letters (no numbers or special characters).",
       }),
-    email: z.string().email(),
+    email: z.string().email().regex(/[a-zA-Z]{4,}[0-9]+@(gmail|yahoo)\.com$/,'should have at least 4  characters followed by at least one number'),
     password: z.string().min(8, {
         message: "password must be at least 8 characters.",
       }),
   })
 export const signValidationSchema = z.object({
   
-    email: z.string().email(),
+    email: z.string().email().regex(/[a-zA-Z]{4,}[0-9]+@(gmail|yahoo)\.com$/,'should have at least 4  characters followed by at least one number'),
     password: z.string().min(8, {
-        message: "password must be at least 2 characters.",
+        message: "password must be at least 8 characters.",
       }),
   })
   export const postFormValidationSchema = z.object({

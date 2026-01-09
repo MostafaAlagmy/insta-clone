@@ -53,12 +53,16 @@ const PostStats = ({post,id}:propsTaatus) => {
         let newlikes=[...likes]
         if(newlikes.includes(id)){
             newlikes=newlikes.filter((Id)=> Id!==id)
+            console.log(id,'no');
+            
         }else{
             newlikes.push(id)
+                        console.log(id,'yes');
+
         }
         setLikes(newlikes)
         likesposts({ id:post.$id,likeArray:newlikes})
-
+        
 
 
     }
